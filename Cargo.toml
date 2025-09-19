@@ -23,6 +23,11 @@ std = []
 # i.e. avoid unconditionally enabling it in library crates.
 wasm_js = ["dep:wasm-bindgen", "dep:js-sys"]
 
+# Explicitly use `RtlGenRandom` instead of the newer `ProcessPrng` API on Windows.
+# This also removes the `raw-dylib` requirement, which can be problematic for some targets
+# (like x86_64-pc-windows-gnu, see https://github.com/rust-random/getrandom/issues/723).
+windows_legacy = []
+
 [dependencies]
 cfg-if = "1"
 
